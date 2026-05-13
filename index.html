@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Barn - Woodstock Exchange</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #0f1115;
+      --card: #171a21;
+      --text: #ffffff;
+      --muted: #b3b3b3;
+      --accent: #d4a373;
+      --border: rgba(255,255,255,0.08);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 999;
+      backdrop-filter: blur(10px);
+      background: rgba(15,17,21,0.75);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      transition: 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.75)),
+        url("https://via.placeholder.com/1920x1080?text=Hero+Image");
+      background-size: cover;
+      background-position: center;
+      z-index: -1;
+    }
+
+    .hero-content {
+      max-width: 700px;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin-bottom: 35px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: 0.3s ease;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #111;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+    }
+
+    section {
+      padding: 100px 0;
+    }
+
+    .section-title {
+      font-size: 2.4rem;
+      margin-bottom: 15px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 50px;
+      max-width: 700px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 25px;
+    }
+
+    .features-grid {
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 30px;
+      transition: 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card h3 {
+      margin-bottom: 15px;
+    }
+
+    .card p {
+      color: var(--muted);
+    }
+
+    .rating-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, #1b1f27, #13161c);
+    }
+
+    .rating-score {
+      font-size: 4rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .stars {
+      font-size: 1.5rem;
+      margin: 10px 0;
+    }
+
+    .gallery {
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+    }
+
+    .gallery-item img {
+      height: 260px;
+      object-fit: cover;
+      transition: 0.4s ease;
+    }
+
+    .gallery-item img:hover {
+      transform: scale(1.05);
+    }
+
+    .info-grid {
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      align-items: start;
+    }
+
+    .info-box {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 30px;
+      border: 1px solid var(--border);
+    }
+
+    .info-box h3 {
+      margin-bottom: 20px;
+    }
+
+    .info-box p {
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    iframe {
+      width: 100%;
+      border: none;
+      border-radius: 18px;
+      min-height: 400px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 0;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    @media(max-width: 768px) {
+      .hero h1 {
+        font-size: 2.7rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">THE BARN</div>
+
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#spaces">Spaces</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#location">Location</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+
+        <h1>
+          Creative Coworking
+          in Woodstock
+        </h1>
+
+        <p>
+          A premium collaborative workspace located inside the iconic
+          Woodstock Exchange in Cape Town. Designed for creators,
+          entrepreneurs, startups, and remote teams.
+        </p>
+
+        <div class="btn-group">
+          <a href="#contact" class="btn btn-primary">
+            Book a Tour
+          </a>
+
+          <a href="#location" class="btn btn-outline">
+            View Location
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+
+      <h2 class="section-title">
+        About The Barn
+      </h2>
+
+      <p class="section-subtitle">
+        The Barn combines industrial-modern design with a vibrant
+        entrepreneurial atmosphere in the heart of Cape Town’s creative district.
+      </p>
+
+      <div class="grid features-grid">
+
+        <div class="card">
+          <h3>Modern Workspaces</h3>
+          <p>
+            Flexible coworking spaces with fast WiFi, meeting rooms,
+            and comfortable work areas.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Creative Community</h3>
+          <p>
+            Connect with designers, founders, freelancers,
+            developers, and innovative businesses.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Prime Location</h3>
+          <p>
+            Located in Woodstock Exchange — one of Cape Town’s
+            most vibrant and creative hubs.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+
+      <div class="card rating-box">
+
+        <div>
+          <p style="color: var(--muted); margin-bottom: 10px;">
+            Google Rating
+          </p>
+
+          <div class="rating-score">
+            4.3
+          </div>
+
+          <div class="stars">
+            ★★★★☆
+          </div>
+
+          <p style="color: var(--muted);">
+            Based on 44 Google Reviews
+          </p>
+        </div>
+
+        <div>
+          <a
+            href="https://www.google.com/search?q=the+barn+woodstock+exchange+cape+town+reviews"
+            target="_blank"
+            class="btn btn-primary"
+          >
+            Read Reviews
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section id="spaces">
+    <div class="container">
+
+      <h2 class="section-title">
+        What We Offer
+      </h2>
+
+      <p class="section-subtitle">
+        Built for productivity, collaboration, and creativity.
+      </p>
+
+      <div class="grid features-grid">
+
+        <div class="card">
+          <h3>Private Offices</h3>
+          <p>
+            Professional office spaces for teams and growing businesses.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Hot Desks</h3>
+          <p>
+            Flexible seating for freelancers, creators, and remote workers.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Meeting Rooms</h3>
+          <p>
+            Modern meeting rooms equipped for presentations and collaboration.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>High-Speed Internet</h3>
+          <p>
+            Reliable fast internet for uninterrupted productivity.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="container">
+
+      <h2 class="section-title">
+        Gallery
+      </h2>
+
+      <p class="section-subtitle">
+        Replace these placeholders with your real images later.
+      </p>
+
+      <div class="grid gallery">
+
+        <div class="gallery-item">
+          <img src="https://via.placeholder.com/800x600?text=Workspace+1" alt="">
+        </div>
+
+        <div class="gallery-item">
+          <img src="https://via.placeholder.com/800x600?text=Workspace+2" alt="">
+        </div>
+
+        <div class="gallery-item">
+          <img src="https://via.placeholder.com/800x600?text=Meeting+Room" alt="">
+        </div>
+
+        <div class="gallery-item">
+          <img src="https://via.placeholder.com/800x600?text=Lounge+Area" alt="">
+        </div>
+
+        <div class="gallery-item">
+          <img src="https://via.placeholder.com/800x600?text=Creative+Space" alt="">
+        </div>
+
+        <div class="gallery-item">
+          <img src="https://via.placeholder.com/800x600?text=Woodstock+Exchange" alt="">
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section id="location">
+    <div class="container">
+
+      <h2 class="section-title">
+        Find Us
+      </h2>
+
+      <p class="section-subtitle">
+        Conveniently located at Woodstock Exchange, Cape Town.
+      </p>
+
+      <div class="grid info-grid">
+
+        <div class="info-box">
+
+          <h3>Contact Information</h3>
+
+          <p>
+            📍 Woodstock Exchange, Albert Rd,
+            Woodstock, Cape Town, 7915
+          </p>
+
+          <p>
+            📞 021 409 7000
+          </p>
+
+          <p>
+            🕒 Opens 8:00 AM
+          </p>
+
+          <p>
+            🌍 Cape Town, South Africa
+          </p>
+
+          <br>
+
+          <a
+            href="https://maps.google.com/?q=The+Barn+Woodstock+Exchange+Cape+Town"
+            target="_blank"
+            class="btn btn-primary"
+          >
+            Open in Google Maps
+          </a>
+
+        </div>
+
+        <div>
+
+          <iframe
+            src="https://maps.google.com/maps?q=The%20Barn%20Woodstock%20Exchange%20Cape%20Town&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            allowfullscreen=""
+            loading="lazy">
+          </iframe>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+
+      <div class="card">
+
+        <h2 class="section-title">
+          Ready to Work From The Barn?
+        </h2>
+
+        <p class="section-subtitle">
+          Reach out to schedule a tour or enquire about workspace availability.
+        </p>
+
+        <div class="btn-group">
+
+          <a
+            href="tel:0214097000"
+            class="btn btn-primary"
+          >
+            Call Now
+          </a>
+
+          <a
+            href="mailto:hello@thebarn.co.za"
+            class="btn btn-outline"
+          >
+            Email Us
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © 2026 The Barn - Woodstock Exchange • Cape Town
+    </div>
+  </footer>
+
+</body>
+</html>
